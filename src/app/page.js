@@ -26,7 +26,7 @@ export default function Home() {
   useEffect(() => {
     const fetchConfig = async () => {
       try {
-        const res = await fetch("http://localhost:8000/api/auth/config");
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/config`);
         if (res.ok) {
           const data = await res.json();
           if (data.googleClientId) {
@@ -76,7 +76,7 @@ export default function Home() {
 
     try {
       const sanitizedUser = mockUsername.trim().toLowerCase().replace(/\s+/g, "");
-      const response = await fetch("http://localhost:8000/api/auth/google", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/google`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -114,7 +114,7 @@ export default function Home() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:8000/api/auth/google", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/google`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

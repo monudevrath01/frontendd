@@ -56,7 +56,7 @@ export default function ChatPage() {
     fetchMessages(token);
 
 
-    const socketInstance = io("http://localhost:8000", {
+    const socketInstance = io(process.env.NEXT_PUBLIC_API_URL, {
       transports: ["websocket", "polling"]
     });
 
@@ -103,7 +103,7 @@ export default function ChatPage() {
 
   const fetchMessages = async (token) => {
     try {
-      const res = await fetch("http://localhost:8000/api/messages", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/messages`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -146,7 +146,7 @@ export default function ChatPage() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("http://localhost:8000/api/payment/order", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/payment/order`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -214,7 +214,7 @@ export default function ChatPage() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("http://localhost:8000/api/payment/verify", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/payment/verify`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -265,7 +265,7 @@ export default function ChatPage() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("http://localhost:8000/api/ai/suggest", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/ai/suggest`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -298,7 +298,7 @@ export default function ChatPage() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("http://localhost:8000/api/ai/summarize", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/ai/summarize`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
